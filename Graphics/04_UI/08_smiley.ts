@@ -24,6 +24,8 @@ import fsGLSL from './fs_vertex_color.glsl?raw';
  * Specifies the objects that will be used, and the UI operations available.
  */
 class RotationScene extends Scene {
+    transformOrder: string = 'scale -> rotation -> translation';
+
     constructor(gl: WebGL2RenderingContext) {
         super(gl, vsGLSL, fsGLSL);
 
@@ -58,15 +60,52 @@ class RotationScene extends Scene {
 
         // Transform matrices for the model
         // TODO: Create the matrices necessary
+                // Transform matrices for the model
+        const translateMatrix: Mat3 = M3.translation(v2_trans);
+        const rotateMatrix: Mat3 = M3.rotation(model.transforms.rr.z);
+        const scaleMatrix: Mat3 = M3.scale(v2_scale);
+
+        const translatePivotMatrix: Mat3 = M3.translation(v2_pivot_to_center);
+        const translateBackMatrix: Mat3 = M3.translation(v2_center_to_pivot);
 
 
 
         // Create a composite transform matrix
         let modelTransforms: Mat3 = M3.identity();
         // TODO: Multiply the matrices in the correct order to obtain the required results
+                // Create a composite transform matrix
 
+        if (this.transformOrder === 'scale -> rotation -> translation') {
+            modelTransforms = M3.multiply(scaleMatrix, modelTransforms);
+            modelTransforms = M3.multiply(translatePivotMatrix, modelTransforms);
+            modelTransforms = M3.multiply(rotateMatrix, modelTransforms);
+            modelTransforms = M3.multiply(translateBackMatrix, modelTransforms);
+            modelTransforms = M3.multiply(translateMatrix, modelTransforms);
+        }
 
+        else if (this.transformOrder === 'scale -> translation -> rotation') {
+            modelTransforms = M3.multiply(scaleMatrix, modelTransforms);
+            modelTransforms = M3.multiply(translateMatrix, modelTransforms);
+            modelTransforms = M3.multiply(rotateMatrix, modelTransforms);
+        }
 
+        else if (this.transformOrder === 'translation -> scale -> rotation') {
+            modelTransforms = M3.multiply(translateMatrix, modelTransforms);
+            modelTransforms = M3.multiply(scaleMatrix, modelTransforms);
+            modelTransforms = M3.multiply(rotateMatrix, modelTransforms);
+        }
+
+        else if (this.transformOrder === 'rotation -> translation -> scale') {
+            modelTransforms = M3.multiply(rotateMatrix, modelTransforms);
+            modelTransforms = M3.multiply(translateMatrix, modelTransforms);
+            modelTransforms = M3.multiply(scaleMatrix, modelTransforms);
+        }
+
+        else if (this.transformOrder === 'rotation -> scale -> translation') {
+            modelTransforms = M3.multiply(rotateMatrix, modelTransforms);
+            modelTransforms = M3.multiply(scaleMatrix, modelTransforms);
+            modelTransforms = M3.multiply(translateMatrix, modelTransforms);
+        }
 
         gl.useProgram(programInfo.program);
 
@@ -104,6 +143,21 @@ class RotationScene extends Scene {
         const gui = new GUI();
 
         const modelFolder = gui.addFolder('Model');
+
+        const transformOptions = {
+            order: this.transformOrder
+        };
+
+        modelFolder.add(transformOptions, 'order', [
+            'scale -> rotation -> translation',
+            'scale -> translation -> rotation',
+            'translation -> scale -> rotation',
+            'rotation -> translation -> scale',
+            'rotation -> scale -> translation'
+        ]).name('Transform Order')
+          .onChange((value: string) => {
+              this.transformOrder = value;
+          });
 
         const traFolder = modelFolder.addFolder('Translation');
         traFolder.add(model.transforms.t, 'x', 0, gl.canvas.width)

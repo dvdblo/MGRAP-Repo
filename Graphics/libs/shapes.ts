@@ -96,15 +96,106 @@ function smiley(radius: number) : twgl.Arrays {
     // using the radius and an angle. Then convert them to polar coordinates.
 
     // Sample data for a single yellow triangle. Replace with your values.
-    positionData.push(0, 100);
-    positionData.push(-120, -100);
-    positionData.push(120, -100);
-    colorData.push(0.9, 0.8, 0, 1);
-    colorData.push(0.9, 0.8, 0, 1);
-    colorData.push(0.9, 0.8, 0, 1);
 
-    indexData.push(0, 2, 1);
+        positionData.push(-50, 200);  //0
+    positionData.push(-50, 200);  //1
+    positionData.push(-140, 300);  //2
+    positionData.push(-150, 170);  //3
+    positionData.push(-200, 40);  //4
+    positionData.push(-150, -90);  //5
+    positionData.push(0, -155);  //6
+    positionData.push(150, -90);  //7
+    positionData.push(200, 40);  //8
+    positionData.push(150, 170);  //9
+    positionData.push(130, 300);  //10
+    positionData.push(50, 200);  //11
+    positionData.push(0, 0);  //12
 
+    positionData.push(0, 0);  //13
+    positionData.push(0, -40);  //14
+    positionData.push(-35, -20);  //15
+    positionData.push(35, -20);  //16
+
+    positionData.push(0, -40);  //17
+    positionData.push(-35, -20);  //18
+    positionData.push(35, -20);  //19
+
+    positionData.push(200, -100);  //20
+    positionData.push(0, -120);  //21
+    positionData.push(200, -100);  //22
+
+    // Ojo izquierdo
+    positionData.push(-80, 55);  //23
+    positionData.push(-45, 55);  //24
+    positionData.push(-62, 85);  //25
+
+    // Ojo derecho
+    positionData.push(45, 55);  //26
+    positionData.push(80, 55);  //27
+    positionData.push(62, 85);  //28
+
+
+
+    colorData.push(0.9, 0.8, 0, 1);  //0
+    colorData.push(0.9, 0.7, 0, 1);  //1
+    colorData.push(0.9, 0.6, 0, 1);  //2
+    colorData.push(0.9, 0.5, 0, 1);  //3
+    colorData.push(0.9, 0.4, 0, 1);  //4
+    colorData.push(1, 0.958, 0.49, 1);  //5
+    colorData.push(1, 0.83, 0.49, 1);  //6
+    colorData.push(1, 0.958, 0.49, 1);  //7
+    colorData.push(0.9, 1, 0, 1);  //8
+    colorData.push(0.9, 0.9, 0, 1);  //9
+    colorData.push(0.9, 0.8, 0, 1);  //10
+    colorData.push(0.9, 0.7, 0, 1);  //11
+    colorData.push(0.9, 0.6, 0, 1);  //12
+
+    colorData.push(0, 0, 0, 1);  //13
+    colorData.push(0, 0, 0, 1);  //14
+    colorData.push(0, 0, 0, 1);  //15
+    colorData.push(0, 0, 0, 1);  //16
+
+    colorData.push(0.5, 0.5, 0.5, 1);  //17
+    colorData.push(0.5, 0.5, 0.5, 1);  //18
+    colorData.push(0.5, 0.5, 0.5, 1);  //19
+
+    colorData.push(0.9, 0.8, 0, 1);  //20
+    colorData.push(1, 0.958, 0.49, 1);  //21
+    colorData.push(0.9, 0.6, 0, 1);  //22
+
+    colorData.push(0, 0, 0, 1);  //23
+    colorData.push(0, 0, 0, 1);  //24
+    colorData.push(0, 0, 0, 1);  //25
+
+    colorData.push(0, 0, 0, 1);  //26
+    colorData.push(0, 0, 0, 1);  //27
+    colorData.push(0, 0, 0, 1);  //28
+
+
+    indexData.push(1, 2, 3);
+    indexData.push(1, 3, 12);
+    indexData.push(3, 4, 12);
+    indexData.push(4, 5, 12);
+    indexData.push(5, 6, 21);
+    indexData.push(6, 7, 21);
+    indexData.push(7, 8, 12);
+    indexData.push(8, 9, 12);
+    indexData.push(9, 10, 11);
+    indexData.push(9, 11, 12);
+    indexData.push(1, 11, 12);
+
+    indexData.push(13, 14, 15);
+    indexData.push(13, 14, 16);
+
+    indexData.push(5, 18, 21);
+    indexData.push(7, 19, 21);
+
+    indexData.push(17, 18, 21);
+    indexData.push(17, 19, 21);
+
+    // Ojos
+    indexData.push(23, 24, 25);
+    indexData.push(26, 27, 28);
 
 
 
