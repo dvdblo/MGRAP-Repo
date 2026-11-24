@@ -164,7 +164,15 @@ class PhongActivityScene extends Scene {
         // this.camera (see Light3D and Camera3D in ../../libs).
         //
         // twgl.setUniforms(programInfo, { /* ... */ });
-
+        const light = this.lights[0];
+        twgl.setUniforms(programInfo, {
+            u_lightWorldPosition: [light.position.x, light.position.y, light.position.z],
+            u_ambientLight: light.ambient,
+            u_diffuseLight: light.diffuse,
+            u_specularLight: light.specular,
+            u_viewWorldPosition: [this.camera.position.x, this.camera.position.y, this.camera.position.z],
+        });
+        
         // Check for camera keys and update the camera position
         this.camera.checkKeys();
         const viewProjectionMatrix = this.camera.setupViewProjection(gl);
