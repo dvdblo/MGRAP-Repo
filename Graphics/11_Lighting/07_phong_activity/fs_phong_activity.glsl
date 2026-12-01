@@ -44,28 +44,38 @@ void main() {
     vec4 diffuseColor = diffuse * u_diffuseColor * u_diffuseLight;  // PLACEHOLDER: replace me
 
     // TODO 3: Reflection vector
-    //         The direction in which a ray of light bouncing off this
-    //         surface would leave it (see the references in README.md).
-    vec3 reflectionVector = (2.0 * dot(surfToLightDirection, normal) * normal - surfToLightDirection);  // PLACEHOLDER: replace me
+    vec3 reflectionVector = reflect(-surfToLightDirection, normal);
 
-    // TODO 4: Specular term (Phong reflection)
-    //         The light that bounces directly toward the eye: larger
-    //         when the view direction is close to the reflection
-    //         direction, and sharpened by the material's shininess.
-    //         Typically only meaningful when the surface faces the light.
-
+    // TODO 4: Specular term (Blinn-Phong)
     float specular = 0.0;
-    if (diffuse > 0.0) {
-        float specular_dot = max(dot(surfToViewDirection, reflectionVector), 0.0);
-        if (specular_dot > 0.0) {
-            specular = pow(specular_dot, u_shininess);
+
+    float viewDot = max(dot(normal, surfToViewDirection), 0.0);
+
+    // The specular highlight is only visible when the surface
+    // receives light and faces the camera.
+    if (diffuse > 0.0 && viewDot > 0.0) {
+
+        vec3 halfVector = surfToLightDirection + surfToViewDirection;
+
+        float halfVectorLength = length(halfVector);
+
+        // Avoid normalizing a zero-length vector.
+        if (halfVectorLength > 0.0001) {
+
+            halfVector = halfVector / halfVectorLength;
+
+            float specularDot = max(dot(normal, halfVector), 0.0);
+
+            // Adjust the shininess range for a more visible effect.
+            float shininess = max(u_shininess, 1.0) * 0.1;
+
+            specular = pow(specularDot, shininess);
         }
     }
-    vec4 specularColor = specular * u_specularColor * u_specularLight;  // PLACEHOLDER: replace me
+
+    vec4 specularColor = specular * u_specularColor * u_specularLight;
 
     // TODO 5: Final color
-    //         The three terms above are independent contributions of the
-    //         same light: combine them into the color of the fragment.
-    // PLACEHOLDER: replace me (an unlit gray cube is rendered until you do)
+    // Combine ambient, diffuse and specular contributions.
     outColor = diffuseColor + specularColor + ambientColor;
 }
